@@ -1,6 +1,32 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroVisual } from "@/components/HeroVisual";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  FiberScene,
+  NetworkMeshScene,
+  RfScene,
+  ServerScene,
+} from "@/components/graphics/Scenes";
 import { Reveal } from "@/components/Reveal";
+import { PhotoPanel, VisualFrame } from "@/components/Visuals";
+import {
+  breadcrumbJsonLd,
+  pageMetadata,
+  serviceJsonLd,
+  siteConfig,
+} from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Fiber Networks, RF Connectivity & IT Infrastructure Mumbai",
+  description: siteConfig.description,
+  path: "/",
+  keywords: [
+    "best IT networking company Mumbai",
+    "fiber optic installation Mumbai",
+    "RF link provider India",
+  ],
+});
 
 const highlights = [
   "Wide Area Network design",
@@ -30,9 +56,54 @@ const pillars = [
   },
 ];
 
+const gallery = [
+  {
+    src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    alt: "Server room with illuminated network racks",
+    caption: "Data centre ready",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1200&q=80",
+    alt: "Colorful network fiber optic cables",
+    caption: "Fiber backbone",
+  },
+  {
+    src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+    alt: "Global digital network visualization",
+    caption: "Always connected",
+  },
+];
+
 export default function HomePage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([{ name: "Home", path: "/" }]),
+          serviceJsonLd([
+            {
+              name: "Fiber Network Design & Installation",
+              description:
+                "Fiber cabling, splicing, and connectivity for enterprise and telecom networks in India.",
+            },
+            {
+              name: "RF Point-to-Point Connectivity",
+              description:
+                "Wireless RF P-to-P and P-to-M links to connect offices, share bandwidth, and extend CCTV.",
+            },
+            {
+              name: "Server & Data Centre Solutions",
+              description:
+                "Server room design, migration, AD, mailing, cloud, and storage solutions.",
+            },
+            {
+              name: "WAN & LAN Network Design",
+              description:
+                "Wide and local area network design, audit, rack design, and wireless access.",
+            },
+          ]),
+        ]}
+      />
       <section className="fiber-glow network-grid relative min-h-[100svh] overflow-hidden">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(6,42,54,0.75)_100%)]" />
 
@@ -73,71 +144,126 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mesh-light border-b border-line py-20 md:py-28">
+      <section className="bg-bg-elevated py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <div className="grid gap-10 md:grid-cols-2">
-            {pillars.map((item, i) => (
-              <Reveal key={item.title} delayMs={i * 100}>
-                <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-                  {item.title}
-                </p>
-                <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
-                  {item.title === "Who we are"
-                    ? "Infrastructure partners you can rely on"
-                    : "Maximum value, every engagement"}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-ink-muted">
-                  {item.body}
-                </p>
+          <div className="grid gap-4 md:grid-cols-3">
+            {gallery.map((item, i) => (
+              <Reveal key={item.src} delayMs={i * 90}>
+                <PhotoPanel
+                  src={item.src}
+                  alt={item.alt}
+                  caption={item.caption}
+                  priority={i === 0}
+                />
               </Reveal>
             ))}
           </div>
         </div>
       </section>
 
+      <section className="mesh-light border-b border-line py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <Reveal>
+              <VisualFrame caption="Engineered connectivity across every site">
+                <FiberScene />
+              </VisualFrame>
+            </Reveal>
+            <div className="grid gap-10">
+              {pillars.map((item, i) => (
+                <Reveal key={item.title} delayMs={i * 100}>
+                  <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+                    {item.title}
+                  </p>
+                  <h2 className="font-display mt-3 text-2xl font-semibold tracking-tight text-ink md:text-3xl">
+                    {item.title === "Who we are"
+                      ? "Infrastructure partners you can rely on"
+                      : "Maximum value, every engagement"}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-ink-muted">
+                    {item.body}
+                  </p>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-bg-elevated py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
-          <Reveal>
-            <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-              Services
-            </p>
-            <h2 className="font-display mt-3 max-w-xl text-3xl font-semibold tracking-tight text-ink md:text-4xl">
-              Networking built for performance and uptime
-            </h2>
-            <p className="mt-4 max-w-2xl text-ink-muted">
-              From WAN and LAN design to RF links that bridge offices—solutions
-              shaped around how your teams actually work.
-            </p>
-          </Reveal>
+          <div className="grid items-start gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <Reveal>
+              <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+                Services
+              </p>
+              <h2 className="font-display mt-3 max-w-xl text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+                Networking built for performance and uptime
+              </h2>
+              <p className="mt-4 max-w-2xl text-ink-muted">
+                From WAN and LAN design to RF links that bridge offices—solutions
+                shaped around how your teams actually work.
+              </p>
+              <div className="mt-8 overflow-hidden border border-line">
+                <NetworkMeshScene className="aspect-[4/3] w-full" />
+              </div>
+            </Reveal>
 
-          <ul className="mt-12 divide-y divide-line border-y border-line">
-            {highlights.map((item, i) => (
-              <Reveal key={item} delayMs={i * 60}>
-                <li className="group flex items-center justify-between gap-4 py-5">
-                  <span className="text-lg text-ink transition group-hover:text-brand md:text-xl">
-                    {item}
-                  </span>
-                  <span className="text-accent opacity-0 transition group-hover:opacity-100">
-                    →
-                  </span>
-                </li>
+            <div>
+              <ul className="divide-y divide-line border-y border-line">
+                {highlights.map((item, i) => (
+                  <Reveal key={item} delayMs={i * 60}>
+                    <li className="group flex items-center justify-between gap-4 py-5">
+                      <span className="text-lg text-ink transition group-hover:text-brand md:text-xl">
+                        {item}
+                      </span>
+                      <span className="text-accent opacity-0 transition group-hover:opacity-100">
+                        →
+                      </span>
+                    </li>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal className="mt-8">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:text-brand"
+                >
+                  View all IT services
+                  <span aria-hidden>→</span>
+                </Link>
               </Reveal>
-            ))}
-          </ul>
-
-          <Reveal className="mt-8">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-accent transition hover:text-brand"
-            >
-              View all IT services
-              <span aria-hidden>→</span>
-            </Link>
-          </Reveal>
+            </div>
+          </div>
         </div>
       </section>
 
       <section className="mesh-light py-20 md:py-28">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <Reveal>
+            <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">
+              Capability snapshots
+            </p>
+            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-ink md:text-4xl">
+              Servers, RF & fiber—visualized
+            </h2>
+          </Reveal>
+          <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <VisualFrame caption="Server stacks & data centre builds">
+                <ServerScene />
+              </VisualFrame>
+            </Reveal>
+            <Reveal delayMs={100}>
+              <VisualFrame caption="RF links between campuses & branches">
+                <RfScene />
+              </VisualFrame>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-bg-elevated py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
           <Reveal>
             <p className="text-xs font-semibold tracking-[0.2em] text-accent uppercase">

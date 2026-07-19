@@ -1,13 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
+import { JsonLd } from "@/components/JsonLd";
+import { ContactScene } from "@/components/graphics/Scenes";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { VisualFrame } from "@/components/Visuals";
+import { breadcrumbJsonLd, pageMetadata, siteConfig } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us — Ghatkopar Mumbai Office & Sales",
   description:
-    "Contact G-Matrix India in Ghatkopar, Mumbai. Call +91 88987 42356 or email sales@gmatrixindia.in.",
-};
+    "Contact G-Matrix India in Ghatkopar (W), Mumbai. Call +91 88987 42356 / +91 98922 54001, WhatsApp, or email sales@gmatrixindia.in for fiber, RF & IT projects.",
+  path: "/contact",
+  keywords: [
+    "G-Matrix India contact",
+    "IT company Ghatkopar",
+    "network solutions Mumbai contact",
+  ],
+});
 
 const phones = [
   { label: "Primary", number: "+91 88987 42356" },
@@ -18,11 +29,55 @@ const phones = [
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "Contact Us", path: "/contact" },
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ContactPage",
+            name: "Contact G-Matrix India",
+            url: `${siteConfig.url}/contact`,
+            mainEntity: { "@id": `${siteConfig.url}/#organization` },
+          },
+        ]}
+      />
       <PageHero
         eyebrow="Contact Us"
         title="Let’s talk about your network"
         subtitle="Reach our Mumbai team for sales, projects, and support—phone, WhatsApp, or email."
+        visual={<ContactScene />}
       />
+
+      <section className="bg-bg-elevated py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <Reveal>
+              <div className="relative aspect-[16/10] overflow-hidden border border-line">
+                <Image
+                  src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80"
+                  alt="Mumbai city skyline representing our local presence"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-brand-deep/85 to-transparent" />
+                <p className="absolute bottom-0 left-0 p-5 font-display text-xl text-white md:text-2xl">
+                  Based in Ghatkopar, Mumbai
+                </p>
+              </div>
+            </Reveal>
+            <Reveal delayMs={100}>
+              <VisualFrame caption="Find us near L.B.S. Road">
+                <ContactScene />
+              </VisualFrame>
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       <section className="mesh-light py-20 md:py-28">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 md:px-8 lg:grid-cols-[0.95fr_1.05fr]">

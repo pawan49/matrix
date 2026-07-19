@@ -1,12 +1,26 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
+import {
+  FiberScene,
+  NetworkMeshScene,
+  ServerScene,
+} from "@/components/graphics/Scenes";
 import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
+import { PhotoPanel } from "@/components/Visuals";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Us",
+export const metadata: Metadata = pageMetadata({
+  title: "About Us — Leading IT Infrastructure & Networking Company",
   description:
-    "G-Matrix India is a leading IT infrastructure and networking solutions company delivering end-to-end technology for telecom, government, and enterprise customers.",
-};
+    "About G-Matrix India: leading IT infrastructure & networking company in Mumbai delivering fiber, RF, servers, and system integration for telecom, government & enterprise.",
+  path: "/about",
+  keywords: [
+    "IT company Mumbai",
+    "networking company India",
+    "system integration Mumbai",
+  ],
+});
 
 const brands = [
   "HP",
@@ -47,11 +61,40 @@ const capabilities = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          { name: "About Us", path: "/about" },
+        ])}
+      />
       <PageHero
         eyebrow="About Us"
         title="Leading IT infrastructure & networking across India"
         subtitle="Latest products, solutions, and services—executed by professional technical engineers on large system integration projects in IT and telecom."
+        visual={<NetworkMeshScene />}
       />
+
+      <section className="bg-bg-elevated py-12 md:py-16">
+        <div className="mx-auto max-w-6xl px-5 md:px-8">
+          <div className="grid gap-4 md:grid-cols-2">
+            <Reveal>
+              <PhotoPanel
+                src="https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=1200&q=80"
+                alt="IT professionals collaborating on technology projects"
+                caption="Professional engineering teams"
+                priority
+              />
+            </Reveal>
+            <Reveal delayMs={100}>
+              <PhotoPanel
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+                alt="Modern data centre corridor with server racks"
+                caption="Infrastructure we design & deliver"
+              />
+            </Reveal>
+          </div>
+        </div>
+      </section>
 
       <section className="mesh-light py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-5 md:px-8">
@@ -73,10 +116,16 @@ export default function AboutPage() {
                 system integration projects in IT and telecom with our
                 professional technical engineers.
               </p>
+              <div className="mt-8 overflow-hidden border border-line">
+                <FiberScene className="aspect-[16/9] w-full" />
+              </div>
             </Reveal>
 
             <Reveal delayMs={120}>
-              <div className="rounded-2xl bg-brand-deep p-8 text-white md:p-10">
+              <div className="bg-brand-deep p-8 text-white md:p-10">
+                <div className="mb-6 overflow-hidden border border-white/10">
+                  <ServerScene className="aspect-[16/10] w-full" />
+                </div>
                 <p className="text-xs font-semibold tracking-[0.2em] text-accent-bright uppercase">
                   What we deliver
                 </p>
